@@ -1,16 +1,16 @@
-1. Установка Symfony, просто Symfony
+[1]. ### Установка Symfony, просто Symfony
 
-        -  sudo curl -LsS https://symfony.com/installer -o /usr/local/bin/symfony
-        -  sudo chmod a+x /usr/local/bin/symfony
+        - sudo curl -LsS https://symfony.com/installer -o /usr/local/bin/symfony
+        - sudo chmod a+x /usr/local/bin/symfony
     
-3. Создаем первый проект... но сперва проверим, создали ли мы для него подходящий климат...
+[3]. ### Создаем первый проект... но сперва проверим, создали ли мы для него подходящий климат...
     LAMP... он и в Индии LAMP.
 
     Создаем vhost:
 
-	    -  cd /etc/apache2/sites-available/
-	    -  sudo touch practice.com.conf
-	    -  sudo gedit practice.com.conf
+	    - cd /etc/apache2/sites-available/
+	    - sudo touch practice.com.conf
+	    - sudo gedit practice.com.conf
 
         /** Игнорируем рекомендацию кидать проекты в отдельную директорию, к примеру домашнюю...  **/
 	        <VirtualHost *:80>
@@ -29,19 +29,19 @@
 
 	    Сохраняем и применяем.
 
-	        -  sudo a2ensite practice.com.conf
+	        - sudo a2ensite practice.com.conf
 
 	    Прописываемся в хостсах
 
-	        -  sudo gedit /etc/hosts
+	        - sudo gedit /etc/hosts
 
 	        127.0.0.1	practice.com
 	        127.0.0.1	www.practice.com
 
-1. Создаем проект? Ок!
+[1]. ### Создаем проект? Ок!
     
-        -  cd /var/www/
-        -  symfony new practice.com
+        - cd /var/www/
+        - symfony new practice.com
 
 	        уже 3.1.7? оу, еще же на уроке была 3.1.6)
 
@@ -53,8 +53,8 @@
     - git status
     - git add .
     - git commit -m "Hello Symfony"
-    ...
-    ...
+    - ...
+    - ...
     - git push -u origin master
     
     Хотя стоп... сказано было ставить через composer?!? Ок!
@@ -72,7 +72,7 @@
     есть ли разница? архиглобально нет... но если ставить через composer то получим дополнительно composer.lock и плюс чего-то там в composer.json... по идее тот же эффект можно получить если поставить symfony через фирменную утилиту а потом уже в проекте подключить composer.
     Долой лирику... проверим, все ли готово к созданию первого бандла. 
 
-    bin/symfony_requirements ???
+    - bin/symfony_requirements
          * Vendors should be installed in order to check all requirements.
            > Run the "composer install" command.
 
@@ -84,12 +84,12 @@
     composer install... с горем пополам... надо еще научиться решать конфликты после слияния веток)
     по поводу второго ворнинга - хз, что-то в скайп-группе обсуждалось)
 
-2. Совсем забыли о нашем PhpStorm...
+[2]. ### Совсем забыли о нашем PhpStorm...
     Парочка фото... на память)
     - плагины http://pix.toile-libre.org/upload/original/1479765020.png
     - Directories http://pix.toile-libre.org/upload/original/1479765273.png
 
-4. Пришел долгожданный час рождения первого... но такого пустого бандла
+[4]. ### Пришел долгожданный час рождения первого... но такого пустого бандла
 
     example: bin/console generate:bundle --shared --namespace=SomeCompany/ProjectBundle --format=yml
     myBundle: bin/console generate:bundle --shared --namespace=HelloSympony/HelloBundle --format=yml
@@ -101,24 +101,24 @@
     - git status
 
     И что мы видим:
-    изменено:      app/AppKernel.php
-    изменено:      app/config/routing.yml
+`    изменено:      app/AppKernel.php`
+    `изменено:      app/config/routing.yml`
 
     Неотслеживаемые файлы:
 
         src/HelloSympony/
     - git add .
     - git status
-        изменено:      app/AppKernel.php
-        изменено:      app/config/routing.yml
-        новый файл:    src/HelloSympony/HelloBundle/Controller/DefaultController.php
-        новый файл:    src/HelloSympony/HelloBundle/DependencyInjection/Configuration.php
-        новый файл:    src/HelloSympony/HelloBundle/DependencyInjection/HelloSymponyHelloExtension.php
-        новый файл:    src/HelloSympony/HelloBundle/HelloSymponyHelloBundle.php
-        новый файл:    src/HelloSympony/HelloBundle/Resources/config/routing.yml
-        новый файл:    src/HelloSympony/HelloBundle/Resources/config/services.yml
-        новый файл:    src/HelloSympony/HelloBundle/Resources/views/Default/index.html.twig
-        новый файл:    src/HelloSympony/HelloBundle/Tests/Controller/DefaultControllerTest.php
+`        изменено:      app/AppKernel.php`
+        `изменено:      app/config/routing.yml`
+        `новый файл:    src/HelloSympony/HelloBundle/Controller/DefaultController.php`
+        `новый файл:    src/HelloSympony/HelloBundle/DependencyInjection/Configuration.php`
+        `новый файл:    src/HelloSympony/HelloBundle/DependencyInjection/HelloSymponyHelloExtension.php`
+        `новый файл:    src/HelloSympony/HelloBundle/HelloSymponyHelloBundle.php`
+        `новый файл:    src/HelloSympony/HelloBundle/Resources/config/routing.yml`
+        `новый файл:    src/HelloSympony/HelloBundle/Resources/config/services.yml`
+        `новый файл:    src/HelloSympony/HelloBundle/Resources/views/Default/index.html.twig`
+        `новый файл:    src/HelloSympony/HelloBundle/Tests/Controller/DefaultControllerTest.php`
 
         {{о, так гораздо лучше, осталось заглянуть, что там создалось под капотом}}
 
